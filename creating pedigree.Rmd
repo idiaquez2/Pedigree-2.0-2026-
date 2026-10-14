@@ -769,11 +769,37 @@ breeders_26_tjoin<-breeders_26_2 %>%
   select(-present_ped)
   
 nestlings_from1947_16<-rbind(nestlings_from1947_15, breeders_26_tjoin)
-
-
-write.csv(nestlings_from1947_16, "ped_updated_1960_2026.csv")
 ```
 
+
+#7.0 Add 11 missing individuals found when running the life_history evolution project 
+ring
+BA12868
+BA47855
+BA44714
+BA66213
+BC85497
+BC85488
+BC85920
+BJ54793
+BN34006
+BC43987
+NE93588
+I am going to include them as founders
+```{r}
+ped_add <- data.frame(
+  id   = c("BA12868", "BA47855", "BA44714", "BA66213", "BC85497", "BC85488",
+           "BC85920", "BJ54793", "BN34006", "BC43987", "NE93588"),
+  dam  = NA_character_,
+  sire = NA_character_
+)
+nestlings_from1947_17<-rbind(nestlings_from1947_16, ped_add)
+```
+
+Export
+```{r}
+write.csv(nestlings_from1947_17, "ped_updated_1960_2026_new.csv")
+```
 
 
 
