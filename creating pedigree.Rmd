@@ -721,6 +721,10 @@ nest_26_wM<-left_join(nest_26, mothers_2026, by=c("pnum"="Pnum"))
 nest_26_wM_F<-left_join(nest_26_wM, fathers_2026, by=c("pnum"="Pnum"))
 
 nest_26_wM_F_tjoin<-nest_26_wM_F %>% 
+  mutate(
+    dam  = coalesce(dam,  paste0(pnum, "_dam")),
+    sire = coalesce(sire, paste0(pnum, "_sire"))
+  ) %>%
   rename(id=Ring) %>% 
   select(-pnum)
 
@@ -771,7 +775,6 @@ breeders_26_tjoin<-breeders_26_2 %>%
 nestlings_from1947_16<-rbind(nestlings_from1947_15, breeders_26_tjoin)
 ```
 
-
 #7.0 Add 11 missing individuals found when running the life_history evolution project 
 ring
 BA12868
@@ -794,6 +797,11 @@ ped_add <- data.frame(
   sire = NA_character_
 )
 nestlings_from1947_17<-rbind(nestlings_from1947_16, ped_add)
+
+##make al to upper
+str(nestlings_from1947_17)
+nestlings_from1947_17 <- nestlings_from1947_17 %>%
+  mutate(across(c(id, dam, sire), ~ factor(toupper(as.character(.x)))))
 ```
 
 Export
