@@ -802,6 +802,8 @@ nestlings_from1947_17<-rbind(nestlings_from1947_16, ped_add)
 str(nestlings_from1947_17)
 nestlings_from1947_17 <- nestlings_from1947_17 %>%
   mutate(across(c(id, dam, sire), ~ factor(toupper(as.character(.x)))))
+
+nestlings_from1947_17<-fix_ped(nestlings_from1947_17)
 ```
 
 Export
